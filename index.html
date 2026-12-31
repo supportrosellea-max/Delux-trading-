@@ -75,8 +75,27 @@ function getEnquirySettings(){try{return {...enquiryDefaults,...JSON.parse(local
 function openEnquiry(productName='',mode='Product Enquiry'){const modal=document.getElementById('enquiryModal');if(!modal)return;document.getElementById('popupProduct').value=productName;const type=document.querySelector('#popupEnquiryForm [name="type"]');if(type)type.value=mode;const cfg=getEnquirySettings();document.getElementById('enquiryContactLine').textContent='Contact: '+(cfg.phone||enquiryDefaults.phone)+' · '+(cfg.email||enquiryDefaults.email);modal.classList.add('open');modal.setAttribute('aria-hidden','false');document.body.style.overflow='hidden'}
 function closeEnquiry(){const modal=document.getElementById('enquiryModal');if(modal){modal.classList.remove('open');modal.setAttribute('aria-hidden','true')}document.body.style.overflow=''}
 document.getElementById('closeEnquiry')?.addEventListener('click',closeEnquiry);document.getElementById('enquiryModal')?.addEventListener('click',e=>{if(e.target.id==='enquiryModal')closeEnquiry()});document.addEventListener('keydown',e=>{if(e.key==='Escape')closeEnquiry()});
-document.querySelectorAll('a[href="#contact"],a[href="index.html#contact"],a[href="#contact-us"]').forEach(a=>a.addEventListener('click',e=>{e.preventDefault();openEnquiry(a.dataset.product||'',a.dataset.mode||'Product Enquiry')}));
-document.getElementById('popupEnquiryForm')?.addEventListener('submit',e=>{e.preventDefault();const f=new FormData(e.currentTarget),cfg=getEnquirySettings();const subject=encodeURIComponent('Deluxe Trading Enquiry - '+(f.get('product')||f.get('type')));const body=encodeURIComponent('Name / Company: '+f.get('customer')+\nPhone / WhatsApp: '+f.get('phone')+'\nEnquiry type: '+f.get('type')+'\nProduct: '+f.get('product')+'\nQuantity: '+f.get('quantity')+'\nDetails: '+f.get('details'));window.location.href='mailto:'+(cfg.email||enquiryDefaults.email)+'?subject='+subject+'&body='+body});
+document.addEventListener('click',e=>{
+ const link=e.target.closest('a[href="#contact"],a[href="index.html#contact"],a[href="#contact-us"]');
+ if(!link)return;
+ e.preventDefault();
+ openEnquiry(link.dataset.product||'',link.dataset.mode||'Product Enquiry');
+});
+document.getElementById('popupEnquiryForm')?.addEventListener('submit',e=>{
+ e.preventDefault();
+ const form=new FormData(e.currentTarget);
+ const cfg=getEnquirySettings();
+ const subject=encodeURIComponent('Deluxe Trading Enquiry - '+(form.get('product')||form.get('type')));
+ const body=encodeURIComponent([
+  'Name / Company: '+form.get('customer'),
+  'Phone / WhatsApp: '+form.get('phone'),
+  'Enquiry type: '+form.get('type'),
+  'Product: '+form.get('product'),
+  'Quantity: '+form.get('quantity'),
+  'Details: '+form.get('details')
+ ].join('\n'));
+ window.location.href='mailto:'+(cfg.email||enquiryDefaults.email)+'?subject='+subject+'&body='+body;
+});
 
 document.getElementById('year').textContent=new Date().getFullYear();
 </script></body></html>
