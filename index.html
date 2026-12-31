@@ -56,7 +56,7 @@ document.querySelectorAll('.product-group').forEach(group=>{
   const category=group.querySelector('.group-title h3')?.textContent.replace(/^\\d+\\.\\s*/,'')||'Industrial Products';
   group.querySelectorAll('.product').forEach(card=>{
     const title=card.querySelector('h4')?.textContent.trim()||'Product';
-    const imagePath='/images/products/'+group.dataset.group+'-'+String([...group.querySelectorAll('.product')].indexOf(card)+1).padStart(2,'0')+'.jpg';const url='product.html?name='+encodeURIComponent(title)+'&category='+encodeURIComponent(category)+'&image='+encodeURIComponent(imagePath);
+    const imagePath={"hardware":"https://m.media-amazon.com/images/I/61rN%2BQBsQVL._SL1500_.jpg","electrical":"https://www.sitaramelectricals.com/sitaram_website/static/src/img/product_switchgear.png","pneumatic":"https://www.jayaurangabad.com/jay_enterprises_website/static/src/img/product_pneumatics.png"}[group.dataset.group];const productPhoto=card.querySelector('.product-photo');if(productPhoto){productPhoto.src=imagePath;productPhoto.onerror=()=>{productPhoto.src="https://m.media-amazon.com/images/I/61rN%2BQBsQVL._SL1500_.jpg"}}const url='product.html?name='+encodeURIComponent(title)+'&category='+encodeURIComponent(category)+'&image='+encodeURIComponent(imagePath);
     card.classList.add('product-clickable');
     card.setAttribute('role','link');
     card.setAttribute('tabindex','0');
